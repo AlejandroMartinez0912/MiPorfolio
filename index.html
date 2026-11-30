@@ -1,344 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alejandro Martínez - Portafolio</title>
+    <title>Alejandro Martínez — Desarrollador backend PHP y Laravel</title>
+    <meta name="description" content="Desarrollador backend y analista en sistemas en Misiones, Argentina. Sistemas de gestión con PHP, Laravel y PostgreSQL usados por miles de personas.">
+    <meta name="author" content="Alejandro Martínez">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alejandro Martínez — Desarrollador backend PHP y Laravel">
+    <meta property="og:description" content="Diseño la base de datos, programo el sistema y lo dejo funcionando. PHP, Laravel y PostgreSQL desde Misiones, Argentina.">
+    <meta property="og:image" content="https://alejandromartinez0912.github.io/MiPorfolio/images/alejandro.jpg">
+    <meta property="og:url" content="https://alejandromartinez0912.github.io/MiPorfolio/">
+    <meta name="theme-color" content="#1E2140">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        // Aplica el tema antes de pintar la página, para que no parpadee
+        (function () {
+            var tema = null;
+            try { tema = localStorage.getItem('tema'); } catch (e) {}
+            if (tema !== 'oscuro' && tema !== 'claro') {
+                tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+            }
+            document.documentElement.setAttribute('data-tema', tema);
+        })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2140'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F4F5F7' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="estilos.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <header class="header">
-        <!-- Efecto visual en el header -->
-        <div class="efecto-header">
-            <!-- background image que sea en degrade hasta unir con el contenido -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="barra">
+        <div class="contenedor barra__fila">
+            <a class="barra__marca" href="#inicio">Alejandro Martínez</a>
+            <nav id="navegacion" class="barra__nav" aria-label="Secciones">
+                <a href="#experiencia">Experiencia</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#como-trabajo">Cómo trabajo</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#formacion">Formación</a>
+                <a href="#contacto">Contacto</a>
+                <a class="boton boton--chico" href="cv/Alejandro_Martinez_CV_Backend.pdf" download>Descargar CV</a>
+            </nav>
+            <div class="barra__acciones">
+                <button class="tema" type="button" aria-pressed="false" title="Cambiar entre modo claro y oscuro">
+                    <span class="visualmente-oculto">Modo oscuro</span>
+                    <svg class="tema__luna" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.75.75 0 0 0-.98-.93A10 10 0 1 0 21.63 15.6a.75.75 0 0 0-.93-.98z"/></svg>
+                    <svg class="tema__sol" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <button class="barra__menu" type="button" aria-expanded="false" aria-controls="navegacion">
+                    <span class="visualmente-oculto">Abrir menú</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
         </div>
-        <nav>
-            <ul>
-                <li class="nav-link" data-target="trabajo">Trabajo</li>
-                <li class="nav-link" data-target="sobre-mi">Sobre mi</li>
-                <li class="nav-link" data-target="educacion">Educación</li>
-                <li class="nav-link" data-target="contacto">Contacto</li>
-            </ul>
-        </nav>
     </header>
 
-    <main>
-        <div class="content">
-            <section id="trabajo" class="tab-content active">
-                <div class="titulo-principal">
-                    <h1>Hola. Soy Alejandro
-                        <i class="bi bi-stars"></i>
-                    </h1>
-                    <h2>
-                        <i class="bi bi-stars"></i>
-                        Analista en Sistemas de Computación y Desarrollador Full Stack.</h2>
-                </div>
-                <div class="description">
-                    <p>
-                        Apasionado por crear innovadoras soluciones que resuelvan problemas reales y mejoren la vida de las personas.
-                    </p>
-                </div>
+    <main id="contenido">
 
-                <h1 class="titulo-principal">Proyectos Destacados <i class="bi bi-code-slash"></i></h1>
-                <!-- CARDS de proyectos destacados-->
-                <div class="cards-container">
-                    <!-- Aquí irán las tarjetas de proyectos -->
-                     <!-- para cada card definir background de un color pastel combiando los estilos -->
-
-                    <!-- MISERVICIO-->
-                    <div class="card" style="background-color: #a3e4d7;">
-                        <h4>MiServicio
-                            <i class="bi bi-github" onclick="window.open('https://github.com/AlejandroMartinez0912/MiServicio---Trabajo-Final', '_blank')"></i> <!-- github -->
-                        </h4>
-                        <h5>Sistema de gestión de servicios Cliente-Profesional. Cuenta con tres procesos automatizados: Generación automatica de agenda y recordatorios, Calificación de servicios y cliente, API Mercado Pago para realizar transacciones. Tambien cuenta con gestión de turnos, usuarios, administrador y permisos de acceso y rol.</h5>
-                        <!-- ícono de tecnología -->
-                         <!-- Iconos de tecnologías utilizadas -->
-                        <div class="tech-icons">
-                            <i class="bi bi-filetype-php"></i>
-                            <i class="bi bi-bootstrap"></i>
-                            <i class="bi bi-filetype-sql"></i>
-                            <i class="bi bi-filetype-js"></i>
-                        </div>
-                        <img class="project-image" src="images/miservicio.jpg" alt="Img miservicio">
+        <!-- PORTADA -->
+        <section id="inicio" class="portada">
+            <div class="contenedor portada__grilla">
+                <div class="portada__texto">
+                    <div class="portada__persona">
+                        <img class="portada__foto" src="images/alejandro.jpg" alt="Alejandro Martínez sonriendo, con camisa blanca" width="88" height="88">
+                        <p class="estado"><span class="estado__punto" aria-hidden="true"></span>Disponible para nuevas oportunidades</p>
                     </div>
-                    
-                    <!-- BECAS FHYCS -->
-                    <div class="card" style="background-color: #fef9e7;">
-                        <h4>Becas FHyCS
-                            <i class="bi bi-github" onclick="window.open('https://github.com/AlejandroMartinez0912/MiServicio---Trabajo-Final', '_blank')"></i> <!-- github -->
-                        </h4>
-                        <h5>Sistema de gestión de becas para la Facultad de Humanidades y Ciencias Sociales. Permite gestionar solicitudes, evaluaciones y asignaciones de becas.</h5>
-                        <!-- ícono de tecnología -->
-                         <!-- Iconos de tecnologías utilizadas -->
-                        <div class="tech-icons">
-                            <!-- java -->
-                            <i class="bi bi-filetype-java"></i>
-                            <!-- sqlite -->
-                            <i class="bi bi-filetype-sql"></i>
-                        </div>
-                        <img class="project-image" src="images/becas.png" alt="Img miservicio">
-                    </div>
-                    <!-- LA FUERZA GYM -->
-                    <div class="card" style="background-color: #e8f5e8;">
-                        <h4>LaFuerzaGym
-                            <i class="bi bi-github" onclick="window.open('https://github.com/AlejandroMartinez0912/Gimnasio-LaFuerza---Integrador-POO-I', '_blank')"></i> <!-- github -->
-                        </h4>
-                        <h5>Sistema de escritorio diseñado para la gestion de un gimnasio. Permite gestionar y almacenar informacion de clientes, equipos y rutinas.</h5>
-                        <!-- ícono de tecnología -->
-                         <!-- Iconos de tecnologías utilizadas -->
-                        <div class="tech-icons">
-                            <!-- java -->
-                            <i class="bi bi-filetype-java"></i>
-                            <!-- sqlite -->
-                            <i class="bi bi-filetype-sql"></i>
-                        </div>
-                        <img class="project-image" src="images/lafuerza.png" alt="Img lafuerzagym">
-                    </div>
-
-                    <!-- AGROSENSE -->
-                    <div class="card" style="background-color: #d5e8d4;">
-                        <h4>AgroSensE
-                            <i class="bi bi-github" onclick="window.open(https://github.com/MarianoIvasiuta26/agrosense)"></i> <!-- github -->
-                        </h4>
-                        <h5>Sistema de control y monitoreo diseñado para la producción hortícola. Permite gestionar y almacenar información de dispositivos sensores y actuadores, registrando datos relevantes como la ubicación (latitud y longitud).</h5>
-                        <!-- ícono de tecnología -->
-                         <!-- Iconos de tecnologías utilizadas -->
-                        <div class="tech-icons">
-                            <!-- java -->
-                            <i class="bi bi-filetype-java"></i>
-                            <!-- sqlite -->
-                            <i class="bi bi-filetype-sql"></i>
-                        </div>
-                        <img class="project-image" src="images/agrosense.jpg" alt="Img agrosense">
+                    <h1>Alejandro Martínez</h1>
+                    <p class="portada__rol">Desarrollador backend y analista en sistemas</p>
+                    <p class="portada__bajada">Diseño la base de datos, programo el sistema y lo dejo funcionando para quienes lo usan todos los días. Trabajo con PHP, Laravel y PostgreSQL desde Misiones, Argentina.</p>
+                    <div class="portada__acciones">
+                        <a class="boton" href="#proyectos">Ver proyectos</a>
+                        <a class="boton boton--secundario" href="cv/Alejandro_Martinez_CV_Backend.pdf" download>Descargar CV</a>
                     </div>
                 </div>
 
-                <!-- Div para proyectos en desarrollo -->
-                <div class="projects-section">
-                    <h1 class="titulo-principal">Proyectos en Desarrollo <i class="bi bi-braces"></i> </h1>
-                    <div class="cards-container">
-                        <!-- APOSPLAY -->
-                        <div class="card" style="background-color: #a3e4d7;">
-                            <h4>AposPlay
-                                <i class="bi bi-github" onclick="window.open('https://github.com/MarianoIvasiuta26/AposPlay', '_blank')"></i> <!-- github -->
-                            </h4>
-                            <h5>AposPlay es una aplicación web basada en Laravel 12 que permite a clubes y complejos deportivos gestionar de manera integral la reserva de canchas de fútbol y pádel en la ciudad de Apóstoles, Misiones. El sistema pretende reemplazar las planillas telefónicas y hojas de cálculo actuales por un flujo de trabajo centralizado que:
-                                Ofrece a los usuarios finales la posibilidad de registrarse, consultar la disponibilidad en tiempo real y pagar sus reservas en línea.
-                                Brinda a los administradores herramientas de administración de canchas, control de agenda, reportes y programas de fidelización.
-                                Integra pasarelas de pago (MercadoPago/Stripe) y canales de notificación (correo, SMS, push) para asegurar la cobertura completa del ciclo de vida de la reserva.
-                                </h5>
-                                <!-- ícono de tecnología -->
-                                <!-- Iconos de tecnologías utilizadas -->
-                            <div class="tech-icons">
-                                <i class="bi bi-filetype-php"></i>
-                                <i class="bi bi-filetype-sql"></i>
-                                <i class="bi bi-filetype-js"></i>
-                                <i class="bi bi-bootstrap"></i>
-                            </div>
-                            <img class="project-image" src="images/aspo-play.jpeg" alt="Img AposPlay">
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="sobre-mi" class="tab-content">
-                <div class="titulo-principal">
-                    <h1>Soy Alejandro <i class="bi bi-stars"></i></h1>
-                </div>
-
-                <div class="profile-container">
-                    <img src="images/fotoPerfil.jpeg" alt="Profile" class="profile-image">
-                    
-                    <div class="description">
-                        <h3 style="height: auto;">
-                            Soy analista en sistemas y trabajo en el desarrollo de software desde la selva de Misiones, Argentina. 
-                        </h3>
-                        <p style="color: black;">
-                            Durante los ultimos 6 años me estuve formando como analista en sistemas y licenciado en sistemas de información y creando soluciones para distintos problemas de negocio.
-                        </p>
-                        <p style="color: black;">
-                            Soy muy versatil y me adapto facilmente a nuevos entornos y tecnologias, lo que me permite aportar valor en diferentes proyectos. Mi fuerte es el backend con PHP y MySQL y el analisis de requerimientos.                         
-                        </p>
-                        <p style="color: black;">
-                            Hoy en dia trabajo en la Universidad Nacional de Misiones como desarrollador y analista en sistemas en el área de informática de la Facultad de Humanidades y Ciencias Sociales.
-                        </p>
-                    </div>
-                </div>
-                <section class="skills-section">
-    <div class="titulo-principal">
-        <h1>Mis Habilidades <i class="bi bi-lightning-charge-fill"></i></h1>
-        <p>Tecnologías y herramientas que utilizo para dar vida a mis proyectos.</p>
-    </div>
-
-    <div class="skills-grid">
-        
-        <div class="skill-card">
-            <h3><i class="bi bi-code-slash"></i> Lenguajes & Backend</h3>
-            <div class="tags-container">
-                <span class="tag">PHP</span>
-                <span class="tag">Java</span>
-                <span class="tag">C / C#</span>
-                <span class="tag">SQL</span>
+                <figure class="consulta" aria-labelledby="consulta-pie">
+                    <pre class="consulta__sql"><code><span class="k">SELECT</span> sistema, resultado
+<span class="k">FROM</span>   mis_sistemas
+<span class="k">ORDER BY</span> impacto <span class="k">DESC</span>
+<span class="k">LIMIT</span>  4;</code></pre>
+                    <table class="consulta__tabla">
+                        <thead>
+                            <tr><th scope="col">sistema</th><th scope="col">resultado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Becas FHyCS</td><td>8.500 estudiantes por convocatoria</td></tr>
+                            <tr><td>Importador de datos</td><td>de 4–6 horas a 1 hora por proceso</td></tr>
+                            <tr><td>Asistencia del personal</td><td>fichadas biométricas con auditoría</td></tr>
+                            <tr><td>Gestión de ventas</td><td>vendido a un comercio de Misiones</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="consulta__filas" aria-hidden="true">(4 filas)</p>
+                    <figcaption id="consulta-pie">Desarrollo los sistemas de gestión de la FHyCS-UNaM, que usan unas 12.000 personas entre personal y estudiantes.</figcaption>
+                </figure>
             </div>
-        </div>
+        </section>
 
-        <div class="skill-card">
-            <h3><i class="bi bi-window-fullscreen"></i> Web & Frontend</h3>
-            <div class="tags-container">
-                <span class="tag">HTML & CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Livewire</span>
+        <!-- EXPERIENCIA -->
+        <section id="experiencia" class="seccion">
+            <div class="contenedor">
+                <h2>Experiencia</h2>
+                <ol class="linea-tiempo">
+                    <li class="trabajo">
+                        <p class="trabajo__fecha">Septiembre 2025 – hoy</p>
+                        <div class="trabajo__cuerpo">
+                            <h3>Técnico en Sistemas, análisis y desarrollo</h3>
+                            <p class="trabajo__lugar">Facultad de Humanidades y Ciencias Sociales, Universidad Nacional de Misiones. Posadas.</p>
+                            <p>Relevo, diseño y desarrollo los sistemas internos y para estudiantes de la facultad sobre SIU-Toba, SIU-Guaraní y PostgreSQL.</p>
+                            <ul>
+                                <li>Diseñé el modelo de datos y desarrollé <strong>Becas FHyCS</strong>, que gestiona la postulación, evaluación y asignación de becas para 8.500 estudiantes por convocatoria.</li>
+                                <li>Desarrollé el <strong>Importador de datos</strong> para la biblioteca (Koha) y el comedor: el proceso pasó de 4–6 horas a 1 hora.</li>
+                                <li>Construí el <strong>sistema de asistencia</strong> del personal: importa las fichadas de los relojes biométricos, sincroniza legajos y audita cada cambio.</li>
+                                <li>Relevé requerimientos con 5 áreas y los documenté en casos de uso, historias de usuario y UML. Escribí 15 reportes de gestión con SQL avanzado.</li>
+                                <li>Armé el circuito de post-títulos en SIU-Guaraní de punta a punta, con guías de uso para el personal.</li>
+                            </ul>
+                            <p class="etiquetas">PHP, SIU-Toba, PostgreSQL, SIU-Guaraní, UML</p>
+                        </div>
+                    </li>
+                    <li class="trabajo">
+                        <p class="trabajo__fecha">2026 – hoy</p>
+                        <div class="trabajo__cuerpo">
+                            <h3>Desarrollador freelance</h3>
+                            <p class="trabajo__lugar">AMS Soluciones, mi emprendimiento de desarrollo de sistemas. Misiones.</p>
+                            <p>Desarrollo sistemas a medida y páginas web para comercios y pymes de la provincia.</p>
+                            <ul>
+                                <li>Entregué un <strong>sistema de gestión de ventas</strong> a un comercio minorista, con Python, Flask, SQLite y tests con pytest.</li>
+                                <li>Construyo una base reutilizable para sistemas de <strong>turnos, socios y cuotas, y pedidos</strong>, con Laravel, React (Inertia), Tailwind CSS y shadcn/ui.</li>
+                                <li>Me encargo de todo el ciclo: relevamiento con el cliente, presupuesto, desarrollo y soporte.</li>
+                            </ul>
+                            <p class="etiquetas">Laravel, React, Python, Flask, Tailwind CSS</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
-        </div>
+        </section>
 
-        <div class="skill-card">
-            <h3><i class="bi bi-layers-fill"></i> Frameworks & DB</h3>
-            <div class="tags-container">
-                <span class="tag">Laravel</span>
-                <span class="tag">Spring Boot</span>
-                <span class="tag">SIU-Toba</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">MariaDB</span>
-                <span class="tag">Docker</span>
+        <!-- PROYECTOS -->
+        <section id="proyectos" class="seccion">
+            <div class="contenedor">
+                <h2>Proyectos</h2>
+                <p class="seccion__intro">Sistemas completos, desde el relevamiento hasta la interfaz. Los institucionales no tienen el código público; el resto está en GitHub.</p>
+
+                <article class="proyecto">
+                    <img class="proyecto__imagen" src="images/becas-fhycs.webp" alt="Pantalla Ver consumos de Becas FHyCS con filtros por período, beca y condición, y una tabla de consumos de almuerzo por alumno con los datos personales ocultos" width="657" height="619" loading="lazy">
+                    <div class="proyecto__texto">
+                        <h3>Becas FHyCS</h3>
+                        <p class="proyecto__contexto">Sistema institucional de la FHyCS-UNaM</p>
+                        <p>Gestiona las becas de la facultad de punta a punta: postulación, evaluación, asignación y el registro de cada consumo en el comedor.</p>
+                        <ul>
+                            <li>8.500 estudiantes por convocatoria</li>
+                            <li>Consumos por alumno con filtros y exportación a PDF y Excel</li>
+                            <li>Credenciales de autogestión para los estudiantes</li>
+                            <li>Modelo de datos y procedimientos en PostgreSQL</li>
+                        </ul>
+                        <p class="etiquetas">PHP, SIU-Toba, PostgreSQL</p>
+                        <p class="proyecto__nota">Código institucional, no público. Los datos personales de la captura están ocultos.</p>
+                    </div>
+                </article>
+
+                <article class="proyecto">
+                    <img class="proyecto__imagen" src="images/importador.webp" alt="Pantalla Reporte de alumnos del Importador, con carga de listas de alumnos y filtros por apellido, documento, carrera, sede, año de ingreso, estado, email y edad" width="871" height="660" loading="lazy">
+                    <div class="proyecto__texto">
+                        <h3>Importador de datos</h3>
+                        <p class="proyecto__contexto">Sistema institucional de la FHyCS-UNaM, 2026</p>
+                        <p>Cruza listas de alumnos con los datos de la universidad y genera las exportaciones que usan la biblioteca y el comedor.</p>
+                        <ul>
+                            <li>Carga de listas en .txt, .csv o .xlsx, con datos complementarios</li>
+                            <li>Filtros combinables por carrera, sede, año de ingreso, estado y más</li>
+                            <li>Exportaciones listas para la biblioteca (Koha) y el comedor</li>
+                            <li>El proceso pasó de 4–6 horas a 1 hora</li>
+                        </ul>
+                        <p class="etiquetas">PHP, SIU-Toba, PostgreSQL</p>
+                        <p class="proyecto__nota">Código institucional, no público.</p>
+                    </div>
+                </article>
+
+                <article class="proyecto">
+                    <img class="proyecto__imagen" src="images/miservicio.webp" alt="Pantalla de MiServicio con un buscador de servicios y tarjetas con calificación, duración, precio y botón para agendar cita" width="1200" height="583" loading="lazy">
+                    <div class="proyecto__texto">
+                        <h3>MiServicio</h3>
+                        <p class="proyecto__contexto">Trabajo final de la carrera de Analista, 2024–2025</p>
+                        <p>Plataforma donde profesionales publican sus servicios y los clientes sacan turno y pagan en línea.</p>
+                        <ul>
+                            <li>Agenda y recordatorios que se generan solos</li>
+                            <li>Cobros con la API de Mercado Pago</li>
+                            <li>Calificación de servicios y de clientes</li>
+                            <li>Usuarios, roles y permisos</li>
+                        </ul>
+                        <p class="etiquetas">Laravel, PHP, MySQL, JavaScript, Bootstrap</p>
+                        <a class="enlace" href="https://github.com/AlejandroMartinez0912/MiServicio---Trabajo-Final" target="_blank" rel="noopener">Ver el código en GitHub</a>
+                    </div>
+                </article>
+
+                <div class="mas-proyectos">
+                    <h3>Más proyectos</h3>
+                    <dl>
+                        <div>
+                            <dt>Gestión de ventas</dt>
+                            <dd>Sistema entregado a un comercio minorista de Misiones. Python, Flask, SQLite y tests con pytest.</dd>
+                        </div>
+                        <div>
+                            <dt>Asistencia del personal</dt>
+                            <dd>Importa las fichadas de los relojes biométricos, sincroniza legajos y audita cada cambio. PHP, SIU-Toba y PostgreSQL.</dd>
+                        </div>
+                        <div>
+                            <dt>Sistemas para pymes <span class="en-curso">en desarrollo</span></dt>
+                            <dd>Turnos, socios y cuotas, y pedidos y distribución, sobre una base común que se adapta a la marca de cada cliente. Laravel, React (Inertia), Tailwind CSS y shadcn/ui.</dd>
+                        </div>
+                        <div>
+                            <dt>TizaIA <span class="en-curso">en desarrollo</span></dt>
+                            <dd>Genera planificaciones y documentos para docentes con la API de Claude, alineados a los NAP. Salida en JSON estructurado y PostgreSQL con JSONB.</dd>
+                        </div>
+                        <div>
+                            <dt>Tesis de licenciatura <span class="en-curso">en curso</span></dt>
+                            <dd>Sincronización de datos <em>offline-first</em> para sistemas de stock de comercios.</dd>
+                        </div>
+                        <div>
+                            <dt><a class="enlace" href="https://github.com/AlejandroMartinez0912/Gimnasio-LaFuerza---Integrador-POO-I" target="_blank" rel="noopener">LaFuerzaGym</a></dt>
+                            <dd>Sistema de escritorio en Java para gestionar clientes, ejercicios y rutinas de un gimnasio.</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="skill-card">
-            <h3><i class="bi bi-kanban"></i> Gestión & Agile</h3>
-            <div class="tags-container">
-                <span class="tag">Scrum</span>
-                <span class="tag">Kanban</span>
-                <span class="tag">Jira</span>
-                <span class="tag">Notion</span>
-                <span class="tag">Git & GitHub</span>
+        <!-- COMO TRABAJO -->
+        <section id="como-trabajo" class="seccion">
+            <div class="contenedor">
+                <h2>Cómo trabajo</h2>
+                <p class="seccion__intro">Mi formación de analista me hace empezar por el problema, no por el código.</p>
+                <ol class="proceso">
+                    <li>
+                        <h3>Relevo antes de programar</h3>
+                        <p>Converso con quienes van a usar el sistema y lo escribo en casos de uso e historias de usuario. Si el problema no está claro, el código tampoco.</p>
+                    </li>
+                    <li>
+                        <h3>Modelo los datos</h3>
+                        <p>Diseño claves, restricciones y migraciones que se pueden volver a correr sin duplicar nada. Un buen modelo de datos ahorra meses.</p>
+                    </li>
+                    <li>
+                        <h3>Construyo con IA y con criterio</h3>
+                        <p>Uso Claude Code con las reglas del proyecto escritas y reviso cada cambio. La IA acelera el trabajo; las decisiones las tomo yo.</p>
+                    </li>
+                    <li>
+                        <h3>Pruebo y documento</h3>
+                        <p>Ejecuto casos de prueba antes de cada pase a producción y escribo guías para quienes usan el sistema.</p>
+                    </li>
+                </ol>
             </div>
-        </div>
+        </section>
 
-    </div>
-</section>
+        <!-- HABILIDADES -->
+        <section id="habilidades" class="seccion">
+            <div class="contenedor">
+                <h2>Habilidades</h2>
+                <dl class="habilidades">
+                    <div><dt>Backend</dt><dd>PHP 8, Laravel, Livewire, SIU-Toba, Python (Flask), Java (Spring Boot), API REST</dd></div>
+                    <div><dt>Bases de datos</dt><dd>PostgreSQL, MySQL, MariaDB, SQL avanzado, modelado de datos</dd></div>
+                    <div><dt>Frontend</dt><dd>React con Inertia, Tailwind CSS, JavaScript, HTML y CSS, Bootstrap</dd></div>
+                    <div><dt>Infraestructura</dt><dd>Docker, Linux (Debian), Git y GitHub, SSH</dd></div>
+                    <div><dt>Análisis</dt><dd>Relevamiento, casos de uso, historias de usuario, UML, DER, casos de prueba</dd></div>
+                    <div><dt>IA aplicada</dt><dd>API de Claude, Claude Code, prompts con salida estructurada</dd></div>
+                    <div><dt>Gestión</dt><dd>Scrum, Kanban, Jira, Notion</dd></div>
+                </dl>
+            </div>
+        </section>
 
-            </section>
-
-            <section id="educacion" class="tab-content">
-                <div class="titulo-principal">
-                    <h1>Mi Educación <i class="bi bi-book-half"></i></h1>
-                </div>
-
-                <div class="education-layout">
-                    
-                    <div class="photo-column">
-                        <div class="photo-frame">
-                            <img src="images/foto_titulo.jpeg" alt="Foto de graduación" class="grad-photo">
-                            <div class="photo-caption">
-                                <i class="bi bi-trophy-fill"></i> ¡Meta cumplida!
-                            </div>
+        <!-- FORMACION -->
+        <section id="formacion" class="seccion">
+            <div class="contenedor">
+                <h2>Formación</h2>
+                <ul class="formacion">
+                    <li>
+                        <div>
+                            <h3>Licenciatura en Sistemas de Información</h3>
+                            <p>Facultad de Ciencias Exactas, Químicas y Naturales, UNaM. 35 de 40 materias aprobadas; tesis en curso y egreso previsto en 2027.</p>
                         </div>
+                        <p class="formacion__fecha">2020 – hoy</p>
+                        <a class="enlace" href="pdfs/LSI_plan_estudios.pdf" target="_blank" rel="noopener">Plan de estudios (PDF)</a>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Analista en Sistemas de Computación</h3>
+                            <p>Facultad de Ciencias Exactas, Químicas y Naturales, UNaM. Promedio 7,77.</p>
+                        </div>
+                        <p class="formacion__fecha">2020 – 2025</p>
+                        <a class="enlace" href="pdfs/ASC_plan_estudios.pdf" target="_blank" rel="noopener">Plan de estudios (PDF)</a>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>AWS Academy Cloud Foundations</h3>
+                            <p>Amazon Web Services.</p>
+                        </div>
+                        <p class="formacion__fecha">2025</p>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Profesorado Universitario en Computación</h3>
+                            <p>Facultad de Ciencias Exactas, Químicas y Naturales, UNaM.</p>
+                        </div>
+                        <p class="formacion__fecha">En curso</p>
+                        <a class="enlace" href="pdfs/PUC_plan_estudios.pdf" target="_blank" rel="noopener">Plan de estudios (PDF)</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="seccion contacto">
+            <div class="contenedor contacto__grilla">
+                <div>
+                    <h2>Contacto</h2>
+                    <p class="contacto__bajada">¿Tenés una búsqueda abierta o un sistema para construir? Escribime por correo, WhatsApp o LinkedIn.</p>
+                    <div class="contacto__correo-fila">
+                        <a class="contacto__correo" href="mailto:alejandromartinezok09@gmail.com">alejandromartinezok09@gmail.com</a>
+                        <button class="copiar" type="button" data-copiar="alejandromartinezok09@gmail.com">Copiar correo</button>
                     </div>
-
-                    <div class="education-list">
-                        
-                        <div class="edu-card">
-                            <div class="edu-info">
-                                <h3><i class="bi bi-mortarboard-fill"></i> Analista en Sistemas de Computación</h3>
-                                <h4>Universidad Nacional de Misiones</h4>
-                                <span class="edu-date">2020 - 2025</span>
-                            </div>
-                            <a href="pdfs/ASC_plan_estudios.pdf" target="_blank" class="btn-pdf" title="Ver Historia Académica">
-                                <i class="bi bi-file-earmark-pdf-fill"></i> PDF
+                    <ul class="contacto__redes">
+                        <li>
+                            <a href="https://wa.me/5492622539294?text=Hola%20Alejandro%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20con%20vos." target="_blank" rel="noopener">
+                                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                WhatsApp
                             </a>
-                        </div>
-
-                        <div class="edu-card">
-                            <div class="edu-info">
-                                <h3><i class="bi bi-pencil-fill"></i> Licenciado en Sistemas de Información</h3>
-                                <h4>Universidad Nacional de Misiones</h4>
-                                <span class="edu-date">2020 - Actualidad</span>
-                            </div>
-                            <a href="pdfs/LSI_plan_estudios.pdf" target="_blank" class="btn-pdf">
-                                <i class="bi bi-file-earmark-pdf-fill"></i> PDF
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/alejandro-martinez-6782202b3" target="_blank" rel="noopener">
+                                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>
+                                LinkedIn
                             </a>
-                        </div>
-
-                        <div class="edu-card">
-                            <div class="edu-info">
-                                <h3><i class="bi bi-people-fill"></i> Profesor Universitario en Computación</h3>
-                                <h4>Universidad Nacional de Misiones</h4>
-                                <span class="edu-date">2020 - Actualidad</span>
-                            </div>
-                            <a href="pdfs/PUC_plan_estudios.pdf" target="_blank" class="btn-pdf">
-                                <i class="bi bi-file-earmark-pdf-fill"></i> PDF
+                        </li>
+                        <li>
+                            <a href="https://github.com/AlejandroMartinez0912" target="_blank" rel="noopener">
+                                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                GitHub
                             </a>
-                        </div>
-
-                        <div class="edu-card">
-                            <div class="edu-info">
-                                <h3><i class="bi bi-cloud-check-fill"></i> AWS Academy Cloud Foundations</h3>
-                                <h4>Amazon Web Services</h4>
-                                <span class="edu-date">2025</span>
-                            </div>
-                        </div>
-
-                    </div>
+                        </li>
+                    </ul>
                 </div>
-            </section>
-
-            <section id="contacto" class="tab-content">
-                <div class="contact-container">
-                    <div class="contact-card">
-                        <div class="icon-header">
-                            <i class="bi bi-chat-heart-fill"></i>
-                        </div>
-                        <h2>¿Tienes una idea en mente?</h2>
-                        <p>
-                            Actualmente estoy disponible para trabajar y crecer profesionalmente.
-                            Si quieres construir algo increíble o simplemente saludar, ¡mi bandeja de entrada está abierta!
-                        </p>
-                        
-                        <a href="mailto:alejandromartinezok09@gmail.com" class="btn-primary-contact">
-                            <i class="bi bi-envelope-fill"></i> Enviar un correo
-                        </a>
-
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/alejandro-martinez-6782202b3" target="_blank" class="social-btn linkedin">
-                                <i class="bi bi-linkedin"></i> LinkedIn
-                            </a>
-                            <a href="https://github.com/AlejandroMartinez0912" target="_blank" class="social-btn github">
-                                <i class="bi bi-github"></i> GitHub
-                            </a>
-                        </div>
-                    </div>
+                <div class="contacto__cvs">
+                    <h3>Descargá el CV según tu búsqueda</h3>
+                    <ul>
+                        <li><a href="cv/Alejandro_Martinez_CV_Backend.pdf" download>Desarrollador backend PHP y Laravel</a></li>
+                        <li><a href="cv/Alejandro_Martinez_CV_FullStack.pdf" download>Desarrollador full stack Laravel y React</a></li>
+                        <li><a href="cv/Alejandro_Martinez_CV_Analista_Funcional.pdf" download>Analista funcional</a></li>
+                        <li><a href="cv/Alejandro_Martinez_CV_Integraciones_IA.pdf" download>Integraciones e IA aplicada</a></li>
+                    </ul>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Alejandro Martínez.</p>
+    <a class="whatsapp" href="https://wa.me/5492622539294?text=Hola%20Alejandro%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20con%20vos." target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span class="whatsapp__texto">Escribime por WhatsApp</span>
+    </a>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>© <span id="anio">2026</span> Alejandro Martínez. Hecho en Misiones, Argentina.</p>
+        </div>
     </footer>
 
-    <script>
-        const links = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('.tab-content');
-
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                const target = link.getAttribute('data-target');
-
-                // 1. Quitar clase active de todas las secciones
-                sections.forEach(section => {
-                    section.classList.remove('active');
-                });
-
-                // 2. Mostrar la sección seleccionada
-                document.getElementById(target).classList.add('active');
-                
-                // 3. Opcional: Volver al inicio del scroll al cambiar
-                window.scrollTo(0, 0);
-            });
-        });
-    </script>
+    <script src="script.js" defer></script>
 </body>
 </html>

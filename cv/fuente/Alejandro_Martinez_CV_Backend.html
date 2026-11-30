@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<title>Alejandro Martínez — CV Backend</title>
+<meta name="author" content="Alejandro Martínez">
+<style>
+@font-face { font-family: 'Plex'; src: url('../../fonts/ibm-plex-sans-latin-400-normal.woff2'); font-weight: 400; }
+@font-face { font-family: 'Plex'; src: url('../../fonts/ibm-plex-sans-latin-500-normal.woff2'); font-weight: 500; }
+@font-face { font-family: 'Plex'; src: url('../../fonts/ibm-plex-sans-latin-600-normal.woff2'); font-weight: 600; }
+@font-face { font-family: 'Plex'; src: url('../../fonts/ibm-plex-sans-latin-700-normal.woff2'); font-weight: 700; }
+@page { size: A4; margin: 13mm 15mm 12mm; }
+* { box-sizing: border-box; }
+html { font-family: 'Plex', sans-serif; font-size: 10.5pt; line-height: 1.38; color: #1E2140; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+.titulo { font-size: 12pt; font-weight: 500; color: #8F3420; margin: 2pt 0 5pt; }
+.contacto { font-size: 9pt; color: #4A4F6A; margin: 0; padding-bottom: 7pt; border-bottom: 1.5pt solid #1E2140; }
+
+.contacto span { white-space: nowrap; }
+.contacto span + span::before { content: '|'; margin: 0 5pt; color: #B5452B; }
+h2 { font-size: 11.5pt; font-weight: 600; margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #D9DCE4; }
+p { margin: 0; }
+.perfil { margin-top: 1pt; }
+.hab p { padding-left: 33mm; text-indent: -33mm; margin-bottom: 1.5pt; }
+.hab__k { display: inline-block; width: 33mm; text-indent: 0; font-weight: 600; }
+.puesto { margin-top: 5pt; break-inside: avoid; }
+.puesto__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+.puesto__cab h3 { font-size: 10.5pt; font-weight: 600; margin: 0; }
+.puesto__fecha { font-size: 9.5pt; font-weight: 500; color: #8F3420; white-space: nowrap; }
+.puesto__lugar { font-size: 9.5pt; color: #4A4F6A; margin-bottom: 1.5pt; }
+ul { margin: 0; padding-left: 11pt; }
+li { margin-bottom: 1.5pt; }
+li::marker { color: #B5452B; }
+b { font-weight: 600; }
+.proy { margin-bottom: 3pt; }
+.proy b a { text-decoration: underline; text-decoration-color: #B5452B; text-underline-offset: 1.5pt; }
+.proy__ctx { color: #4A4F6A; font-size: 9.5pt; }
+.form div { display: flex; justify-content: space-between; gap: 10pt; margin-bottom: 2.5pt; }
+.form .lugar { color: #4A4F6A; }
+</style></head>
+<body>
+<h1>Alejandro Martínez</h1>
+<p class="titulo">Desarrollador Backend | PHP, Laravel, PostgreSQL</p>
+<p class="contacto"><span>Misiones, Argentina</span><span><a href="tel:+5492622539294">+54 9 2622 53-9294</a></span><span><a href="mailto:alejandromartinezok09@gmail.com">alejandromartinezok09@gmail.com</a></span><span><a href="https://github.com/AlejandroMartinez0912">github.com/AlejandroMartinez0912</a></span><br><span><a href="https://www.linkedin.com/in/alejandro-martinez-6782202b3">linkedin.com/in/alejandro-martinez-6782202b3</a></span><span><a href="https://alejandromartinez0912.github.io/MiPorfolio/">alejandromartinez0912.github.io/MiPorfolio</a></span></p>
+<h2>Perfil</h2>
+<p class="perfil">Desarrollador backend y Analista en Sistemas de Computación (UNaM). Desarrollo en PHP y PostgreSQL los sistemas de gestión de la FHyCS-UNaM, usados por unas 12.000 personas. Mi fuerte es el modelado de datos y el SQL avanzado; trabajo con Laravel, Docker y desarrollo asistido por IA.</p>
+<h2>Habilidades</h2>
+<div class="hab"><p><span class="hab__k">Backend</span>PHP 8, Laravel, Livewire, SIU-Toba, Python (Flask), Java (Spring Boot), API REST, POO</p><p><span class="hab__k">Bases de datos</span>PostgreSQL, MySQL, MariaDB; procedimientos, vistas, migraciones y modelado de datos</p><p><span class="hab__k">Herramientas</span>Git y GitHub, Docker y Docker Compose, Linux (Debian), pytest, Claude Code</p><p><span class="hab__k">Prácticas</span>Scrum, Kanban, análisis de requerimientos, documentación técnica (ADRs)</p><p><span class="hab__k">Idiomas</span>Español nativo; inglés técnico (lectura de documentación)</p></div>
+<h2>Experiencia</h2>
+<div class="puesto"><div class="puesto__cab"><h3>Técnico en Sistemas, análisis y desarrollo</h3><span class="puesto__fecha">Sep 2025 – hoy</span></div><p class="puesto__lugar">Facultad de Humanidades y Ciencias Sociales, UNaM. Posadas, Misiones</p><ul><li>Diseñé el modelo de datos y desarrollé en PHP (SIU-Toba) y PostgreSQL <b>Becas FHyCS</b>: postulación, evaluación y asignación de becas para 8.500 estudiantes por convocatoria.</li><li>Desarrollé el <b>Importador de datos</b> para biblioteca (Koha) y comedor: de 4–6 horas a 1 hora por proceso.</li><li>Construí el <b>sistema de asistencia</b>: importa fichadas biométricas, sincroniza legajos y audita cada cambio.</li><li>Escribí consultas, vistas y procedimientos para 15 reportes de gestión, y migraciones re-ejecutables.</li><li>Relevé requerimientos con 5 áreas y ejecuté casos de prueba antes de cada pase a producción.</li></ul></div><div class="puesto"><div class="puesto__cab"><h3>Desarrollador freelance</h3><span class="puesto__fecha">2026 – hoy</span></div><p class="puesto__lugar">AMS Soluciones, emprendimiento propio. Misiones</p><ul><li>Desarrollé y vendí un sistema de ventas para un comercio minorista (Python, Flask, SQLite, pytest).</li><li>Desarrollo una base de sistemas para pymes con Laravel, React (Inertia) y Tailwind CSS.</li></ul></div>
+<h2>Proyectos</h2>
+<p class="proy"><b><a href="https://github.com/AlejandroMartinez0912/MiServicio---Trabajo-Final">MiServicio</a></b> <span class="proy__ctx">(Trabajo final de carrera, 2024–2025)</span>. Turnos cliente-profesional en Laravel y MySQL, con roles, cobros por Mercado Pago y recordatorios automáticos.</p><p class="proy"><b>TizaIA</b> <span class="proy__ctx">(En desarrollo)</span>. Documentos para docentes con la API de Claude: salida JSON obligatoria, PostgreSQL con JSONB y pruebas para controlar costos.</p><p class="proy"><b>Tesis de licenciatura</b> <span class="proy__ctx">(En curso)</span>. Sincronización de datos offline-first para sistemas de stock de comercios.</p>
+<h2>Formación</h2>
+<div class="form"><div><p><b>Licenciatura en Sistemas de Información</b>, <span class="lugar">FCEQyN, UNaM.</span> 35 de 40 materias aprobadas; tesis en curso, egreso previsto en 2027.</p><span class="puesto__fecha">2020 – hoy</span></div><div><p><b>Analista en Sistemas de Computación</b>, <span class="lugar">FCEQyN, UNaM.</span> Promedio 7,77.</p><span class="puesto__fecha">2020 – 2025</span></div><div><p><b>AWS Academy Cloud Foundations</b>, <span class="lugar">Amazon Web Services.</span></p><span class="puesto__fecha">2025</span></div></div>
+</body></html>
