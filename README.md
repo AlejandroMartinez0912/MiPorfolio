@@ -1,6 +1,6 @@
 # MiPorfolio
 
-Portfolio personal de Alejandro Martínez, desarrollador backend y analista en sistemas de Misiones, Argentina.
+Portfolio personal de Alejandro Martinez, desarrollador backend y analista en sistemas de Misiones, Argentina.
 
 Sitio publicado: https://alejandromartinez0912.github.io/MiPorfolio/
 
